@@ -1,13 +1,13 @@
 #pragma once
 
-struct Node {
-  int val;
+template <typename T> struct Node {
+  T val;
   Node *pNext;
 };
 
-class List {
-  Node *head;
-  Node *tail;
+template <typename T> class List {
+  Node<T> *head;
+  Node<T> *tail;
   int size;
 
 public:
