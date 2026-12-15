@@ -30,23 +30,11 @@ public:
     }
   }
 
-  ~LStack() {
-    Node<T> *tmp = pFirst, *del = nullptr;
-    while (tmp != nullptr) {
-      del = tmp;
-      tmp = tmp->pNext;
-      delete del;
-    }
-    pFirst = nullptr;
-  }
+  ~LStack() { clear(); }
 
   LStack &operator=(const LStack<T> &st) {
     if (this != &st) {
-      while (pFirst != nullptr) {
-        Node<T> *tmp = pFirst;
-        pFirst = pFirst->pNext;
-        delete tmp;
-      }
+      clear();
       if (st.pFirst != nullptr) {
         pFirst = new Node<T>;
         pFirst->val = st.pFirst->val;
@@ -79,6 +67,14 @@ public:
   }
 
   bool isEmpty() const { return pFirst == nullptr; }
+  void clear() {
+    Node<T> *tmp = nullptr;
+    while (pFirst != nullptr) {
+      tmp = pFirst;
+      pFirst = pFirst->pNext;
+      delete tmp;
+    }
+  }
 
   T top() const {
     if (isEmpty())
